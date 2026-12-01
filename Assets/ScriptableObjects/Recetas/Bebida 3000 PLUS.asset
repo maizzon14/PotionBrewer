@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2386c956d262a2f4f857af3392690eb9, type: 3}
+  m_Name: Bebida 3000 PLUS
+  m_EditorClassIdentifier: Assembly-CSharp::Receta
+  ingredienteRecetas:
+  - ingrediente: {fileID: 11400000, guid: e303c53cb1461424b896f03675d4cd36, type: 2}
+    porcentaje: 35
+  - ingrediente: {fileID: 11400000, guid: 368c8e61d888022448c18776be17f675, type: 2}
+    porcentaje: 15
+  - ingrediente: {fileID: 11400000, guid: 79becf5a43424e442bf3337238244ca3, type: 2}
+    porcentaje: 50
+  nombreReceta: Bebida 3000 PLUS

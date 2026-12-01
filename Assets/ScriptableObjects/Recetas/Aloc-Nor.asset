@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2386c956d262a2f4f857af3392690eb9, type: 3}
+  m_Name: Aloc-Nor
+  m_EditorClassIdentifier: Assembly-CSharp::Receta
+  ingredienteRecetas:
+  - ingrediente: {fileID: 11400000, guid: ca591e570a8851443a41dc38f48c21fa, type: 2}
+    porcentaje: 65
+  - ingrediente: {fileID: 11400000, guid: fc7bd7a79cdb4b143a885898e28f0858, type: 2}
+    porcentaje: 20
+  - ingrediente: {fileID: 11400000, guid: c2db0328771d27c45a04d203d6979862, type: 2}
+    porcentaje: 15
+  nombreReceta: Aloc-Nor

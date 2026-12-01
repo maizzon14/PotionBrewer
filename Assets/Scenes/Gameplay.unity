@@ -130,8 +130,9 @@ GameObject:
   - component: {fileID: 259660155}
   - component: {fileID: 259660154}
   - component: {fileID: 259660156}
+  - component: {fileID: 259660157}
   m_Layer: 0
-  m_Name: LectorDatos
+  m_Name: Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -191,6 +192,32 @@ MonoBehaviour:
   - {r: 0.2830189, g: 0.16828148, b: 0, a: 0.54901963}
   - {r: 0, g: 0.6181817, b: 1, a: 0.54901963}
   - {r: 0.3529412, g: 0.19607843, b: 0.5254902, a: 0.54901963}
+--- !u!114 &259660157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259660153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a772c062186a834386acf501fac4a7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LogicaPocion
+  vertidoIngrediente:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  lectorDatos: {fileID: 259660154}
+  angMin: 15
+  vertido: 0
+  velMaxima: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
