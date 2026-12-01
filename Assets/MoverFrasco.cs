@@ -196,7 +196,7 @@ public partial class @MoverFrasco: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": ""negative"",
+                    ""name"": ""Positive"",
                     ""id"": ""42a55bdd-804f-4ad1-9484-0aa39fc7958d"",
                     ""path"": ""<Keyboard>/leftArrow"",
                     ""interactions"": """",
@@ -207,7 +207,7 @@ public partial class @MoverFrasco: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": true
                 },
                 {
-                    ""name"": ""positive"",
+                    ""name"": ""Negative"",
                     ""id"": ""27e38176-156a-429e-b06b-cd0b88a7ea43"",
                     ""path"": ""<Keyboard>/rightArrow"",
                     ""interactions"": """",

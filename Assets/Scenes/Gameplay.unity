@@ -178,9 +178,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisualPocion
   lectorDatos: {fileID: 259660154}
+  logicaPocion: {fileID: 259660157}
   pivoteFrasco: {fileID: 1198914507}
   pivoteCaldero: {fileID: 1580666481}
-  llenadoCaldero: 0
   liquidoFrasco: {fileID: 1264462744}
   coloresIng:
   - {r: 0, g: 0, b: 0, a: 0}
@@ -217,7 +217,9 @@ MonoBehaviour:
   lectorDatos: {fileID: 259660154}
   angMin: 15
   vertido: 0
-  velMaxima: 0
+  velMaxima: 20
+  <Llenado>k__BackingField: 0
+  receta: {fileID: 11400000, guid: ad1dc33119749ac4a8e7a17d4780da3c, type: 2}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,11 +3,10 @@ using UnityEngine;
 public class VisualPocion : MonoBehaviour
 {
     [SerializeField] LectorDatos lectorDatos;
+    [SerializeField] LogicaPocion logicaPocion;
 
     [SerializeField] Transform pivoteFrasco;
     [SerializeField] Transform pivoteCaldero;
-
-    [SerializeField] [Range(0, 100)] float llenadoCaldero;
 
     [SerializeField] SpriteRenderer liquidoFrasco;
     [SerializeField] Color[] coloresIng = new Color[9];
@@ -16,14 +15,14 @@ public class VisualPocion : MonoBehaviour
 
     private void Update()
     {
-        pivoteFrasco.rotation = Quaternion.Euler(0, 0, -lectorDatos.Angulo);
+        pivoteFrasco.rotation = Quaternion.Euler(0, 0, lectorDatos.Angulo);
 
         ElegirVisualPocion();
 
-        pivoteCaldero.localScale = new Vector3(1, llenadoCaldero / 100, 1);
+        pivoteCaldero.localScale = new Vector3(1, logicaPocion.Llenado / 100, 1);
     }
 
-    public void ElegirVisualPocion()
+    private void ElegirVisualPocion()
     {
         if (lectorDatos.Frasco == 0)
         {

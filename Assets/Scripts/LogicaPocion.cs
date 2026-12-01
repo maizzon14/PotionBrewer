@@ -10,12 +10,22 @@ public class LogicaPocion : MonoBehaviour
     [SerializeField] float vertido;
     [SerializeField] float velMaxima = 20f; // 20% por segundo inclinando al máximo
 
-    public int Llenado { get; private set; }
+    [field:SerializeField] public float Llenado { get; private set; }
+
+    [SerializeField] Receta receta;
 
 
     private void Update()
     {
+        CalcularLlenado();
+
+        if (Llenado >= 100)
+        {
+            return;
+        }
+
         if (lectorDatos.Frasco == 0) return;
+        Debug.Log(BuscarObjetivo(lectorDatos.Frasco));
         if (lectorDatos.Angulo < angMin) return;
 
         vertido = Mathf.InverseLerp(angMin, 90, lectorDatos.Angulo) * velMaxima * Time.deltaTime;
@@ -23,8 +33,25 @@ public class LogicaPocion : MonoBehaviour
         vertidoIngrediente[lectorDatos.Frasco] += vertido;
     }
 
-    public void CalcularLlenado()
+    private void CalcularLlenado()
     {
+        Llenado = 0;
 
+        for(int i = 0; i < vertidoIngrediente.Length; i++)
+        {
+            Llenado += vertidoIngrediente[i];
+        }
+    }
+
+    private float BuscarObjetivo(int numFrasco)
+    {
+        foreach(IngredienteReceta pareja in receta.ingredienteRecetas)
+        {
+            if(numFrasco == pareja.ingrediente.numIng)
+            {
+                return pareja.porcentaje;
+            }
+        }
+        return 0;
     }
 }
