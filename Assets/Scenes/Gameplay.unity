@@ -219,7 +219,10 @@ MonoBehaviour:
   vertido: 0
   velMaxima: 20
   <Llenado>k__BackingField: 0
-  receta: {fileID: 11400000, guid: ad1dc33119749ac4a8e7a17d4780da3c, type: 2}
+  <ZonaActual>k__BackingField: 0
+  receta: {fileID: 11400000, guid: f03a1ec8e4f950d4ea7e48a5958f4e5f, type: 2}
+  margenDiana: 5
+  margenExplosion: 15
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

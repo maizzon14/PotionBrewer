@@ -12,7 +12,13 @@ public class LogicaPocion : MonoBehaviour
 
     [field:SerializeField] public float Llenado { get; private set; }
 
+    [field: SerializeField] public ZonaPeligro ZonaActual { get; private set; }
+
+
     [SerializeField] Receta receta;
+
+    [SerializeField] float margenDiana = 5f;
+    [SerializeField] float margenExplosion = 15f;
 
 
     private void Update()
@@ -24,13 +30,20 @@ public class LogicaPocion : MonoBehaviour
             return;
         }
 
-        if (lectorDatos.Frasco == 0) return;
-        Debug.Log(BuscarObjetivo(lectorDatos.Frasco));
+        if (lectorDatos.Frasco == 0)
+        {
+            ZonaActual = ZonaPeligro.Seguro;
+            return;
+        }
+
+        CalcularZona();
+
         if (lectorDatos.Angulo < angMin) return;
 
         vertido = Mathf.InverseLerp(angMin, 90, lectorDatos.Angulo) * velMaxima * Time.deltaTime;
 
         vertidoIngrediente[lectorDatos.Frasco] += vertido;
+
     }
 
     private void CalcularLlenado()
@@ -54,4 +67,17 @@ public class LogicaPocion : MonoBehaviour
         }
         return 0;
     }
+
+    private void CalcularZona()
+    {
+        float vertidoActual = vertidoIngrediente[lectorDatos.Frasco];
+        float objetivoActual = BuscarObjetivo(lectorDatos.Frasco);
+
+        if (vertidoActual >= objetivoActual + margenExplosion) ZonaActual = ZonaPeligro.Explosion;
+        else if (vertidoActual >= objetivoActual + margenDiana) ZonaActual = ZonaPeligro.Aviso;
+        else if (vertidoActual >= objetivoActual - margenDiana) ZonaActual = ZonaPeligro.Diana;
+        else ZonaActual = ZonaPeligro.Seguro;
+    }
 }
+
+public enum ZonaPeligro {Seguro, Diana, Aviso, Explosion}
