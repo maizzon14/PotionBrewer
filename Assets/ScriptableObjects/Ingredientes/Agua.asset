@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Agua
   m_EditorClassIdentifier: Assembly-CSharp::Ingrediente
   nombreIng: Agua
-  colorIng: {r: 0, g: 0.61960787, b: 1, a: 0.54901963}
+  colorIng: {r: 0, g: 0.61960787, b: 1, a: 1}
   numIng: 7
+  spriteIng: {fileID: -155530361301358094, guid: 243c30df59ded4442939c3074a7f8336, type: 3}

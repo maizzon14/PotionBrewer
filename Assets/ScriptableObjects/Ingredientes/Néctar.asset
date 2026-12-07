@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d6307e5815778f4f9db996e80676ccc, type: 3}
-  m_Name: Nectar
+  m_Name: "N\xE9ctar"
   m_EditorClassIdentifier: Assembly-CSharp::Ingrediente
-  nombreIng: Nectar
-  colorIng: {r: 0.49019608, g: 1, b: 0, a: 0.54901963}
+  nombreIng: "N\xE9ctar"
+  colorIng: {r: 0.49019608, g: 1, b: 0, a: 1}
   numIng: 5
+  spriteIng: {fileID: 1366525270363938774, guid: 8bd5675f8e2ff0f42a05433429d08f26, type: 3}

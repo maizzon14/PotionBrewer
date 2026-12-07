@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Epicidad
   m_EditorClassIdentifier: Assembly-CSharp::Ingrediente
   nombreIng: Epicidad
-  colorIng: {r: 0, g: 0.007843138, b: 1, a: 0.54901963}
+  colorIng: {r: 0, g: 0.007843138, b: 1, a: 1}
   numIng: 4
+  spriteIng: {fileID: -3723063587360585087, guid: 0b1a6b496d2bf2f439d957e5a9e0e677, type: 3}

@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Solcito
   m_EditorClassIdentifier: Assembly-CSharp::Ingrediente
   nombreIng: Solcito
-  colorIng: {r: 1, g: 0.8509804, b: 0, a: 0.54901963}
+  colorIng: {r: 1, g: 0.8509804, b: 0, a: 1}
   numIng: 2
+  spriteIng: {fileID: 8490213226979757427, guid: 6ab55b47a47a5a14fac784221576a4f5, type: 3}

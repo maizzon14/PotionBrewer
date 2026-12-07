@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using TMPro;
 public class VisualPocion : MonoBehaviour
 {
     [SerializeField] LectorDatos lectorDatos;
@@ -7,14 +7,29 @@ public class VisualPocion : MonoBehaviour
 
     [SerializeField] Transform pivoteFrasco;
     [SerializeField] Transform pivoteCaldero;
+    [SerializeField] Transform pivoteBarraPorcentajes;
 
     [SerializeField] SpriteRenderer liquidoFrasco;
     [SerializeField] Color[] coloresIng = new Color[9];
+    [SerializeField] GameObject objetoExplosion;
+    [SerializeField] Transform prefabBloqueBarra;
+    [SerializeField] Transform textosBarra;
 
+    [Header("Ing Sprites Settings")]
+    [SerializeField] SpriteRenderer[] ingCirculos = new SpriteRenderer[3];
+    [SerializeField] SpriteRenderer[] ingSprites = new SpriteRenderer[3];
+    [SerializeField] TMP_Text[] ingTexts = new TMP_Text[3];
 
+    private void Start()
+    {
+        GenerarBarra();
+        PintarCirculos();
+    }
 
     private void Update()
     {
+        objetoExplosion.SetActive(logicaPocion.HaExplotado);
+
         pivoteFrasco.rotation = Quaternion.Euler(0, 0, lectorDatos.Angulo);
 
         ElegirVisualPocion();
@@ -32,6 +47,41 @@ public class VisualPocion : MonoBehaviour
         {
             liquidoFrasco.enabled = true;
             liquidoFrasco.color = coloresIng[lectorDatos.Frasco];
+        }
+    }
+
+    private void GenerarBarra()
+    {
+        float pctjAcumulado = 0f;
+
+        foreach (IngredienteReceta pareja in logicaPocion.RecetaActual.ingredienteRecetas)
+        {
+            Transform bloqueBarra = Instantiate(prefabBloqueBarra, pivoteBarraPorcentajes);
+            bloqueBarra.localPosition = new Vector3(0, pctjAcumulado / 100, 0);
+            bloqueBarra.localScale = new Vector3(1, pareja.porcentaje / 100, 1);
+
+            SpriteRenderer spriteBloque = bloqueBarra.GetComponentInChildren<SpriteRenderer>();
+            TMP_Text textoBloque = bloqueBarra.GetComponentInChildren<TMP_Text>();
+
+            textoBloque.text = pareja.porcentaje + "%";
+            textoBloque.transform.SetParent(textosBarra, true);
+            textoBloque.transform.localScale = Vector3.one;
+
+            spriteBloque.color = pareja.ingrediente.colorIng;
+
+            pctjAcumulado += pareja.porcentaje;
+        }
+    }
+
+    private void PintarCirculos()
+    {
+        for(int i = 0; i < logicaPocion.RecetaActual.ingredienteRecetas.Length; i++)
+        {
+            IngredienteReceta pareja = logicaPocion.RecetaActual.ingredienteRecetas[i];
+
+            ingCirculos[i].color = pareja.ingrediente.colorIng;
+            ingSprites[i].sprite = pareja.ingrediente.spriteIng;
+            ingTexts[i].text = pareja.ingrediente.nombreIng;
         }
     }
 }

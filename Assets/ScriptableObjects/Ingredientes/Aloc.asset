@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Aloc
   m_EditorClassIdentifier: Assembly-CSharp::Ingrediente
   nombreIng: Aloc
-  colorIng: {r: 0.28235295, g: 0.16862746, b: 0, a: 0.54901963}
+  colorIng: {r: 0.28235295, g: 0.16862746, b: 0, a: 1}
   numIng: 6
+  spriteIng: {fileID: 2138416828236337748, guid: caea494c824fd9544b6c5db8ddd4ae89, type: 3}

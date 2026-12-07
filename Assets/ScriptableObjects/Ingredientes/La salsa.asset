@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: La salsa
   m_EditorClassIdentifier: Assembly-CSharp::Ingrediente
   nombreIng: La salsa
-  colorIng: {r: 0.69411767, g: 0.007843138, b: 0.007843138, a: 0.54901963}
+  colorIng: {r: 0.69411767, g: 0.007843138, b: 0.007843138, a: 1}
   numIng: 3
+  spriteIng: {fileID: -6178619232930731805, guid: b11b8511de7ed0140b696fab27d94f9b, type: 3}
