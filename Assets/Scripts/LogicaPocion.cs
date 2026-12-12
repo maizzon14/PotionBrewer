@@ -58,6 +58,21 @@ public class LogicaPocion : MonoBehaviour
 
     }
 
+    public void EmpezarPocion(Receta nuevaReceta)
+    {
+        RecetaActual = nuevaReceta;
+        HaExplotado = false;
+        ResultadoFinal = ResultadoPocion.EnCurso;
+        NotaPocionFinal = 0f;
+        Llenado = 0f;
+        ZonaActual = ZonaPeligro.Seguro;
+
+        for(int i = 0; i < vertidoIngrediente.Length; i++)
+        {
+            vertidoIngrediente[i] = 0;
+        }
+    }
+
     private void CalcularLlenado()
     {
         Llenado = 0;
@@ -119,4 +134,6 @@ public class LogicaPocion : MonoBehaviour
         if (algunIngSuspendido || NotaPocionFinal < notaAprobar) ResultadoFinal = ResultadoPocion.Suspendida;
         else ResultadoFinal = ResultadoPocion.Aprobada;
     }
+
+    
 }

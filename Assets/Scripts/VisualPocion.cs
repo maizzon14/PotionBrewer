@@ -18,10 +18,21 @@ public class VisualPocion : MonoBehaviour
     [Header("Ing Sprites Settings")]
     [SerializeField] SpriteRenderer[] ingCirculos = new SpriteRenderer[3];
     [SerializeField] SpriteRenderer[] ingSprites = new SpriteRenderer[3];
+    [SerializeField] GameObject[] ingHalos = new GameObject[3];
     [SerializeField] TMP_Text[] ingTexts = new TMP_Text[3];
 
-    private void Start()
+    public void PrepararPocion()
     {
+        foreach (Transform t in pivoteBarraPorcentajes)
+        {
+            Destroy(t.gameObject);
+        }
+
+        foreach (Transform t in textosBarra)
+        {
+            Destroy(t.gameObject);
+        }
+
         GenerarBarra();
         PintarCirculos();
     }
@@ -33,6 +44,7 @@ public class VisualPocion : MonoBehaviour
         pivoteFrasco.rotation = Quaternion.Euler(0, 0, lectorDatos.Angulo);
 
         ElegirVisualPocion();
+        ResaltarHalo();
 
         pivoteCaldero.localScale = new Vector3(1, logicaPocion.Llenado / 100, 1);
     }
@@ -82,6 +94,16 @@ public class VisualPocion : MonoBehaviour
             ingCirculos[i].color = pareja.ingrediente.colorIng;
             ingSprites[i].sprite = pareja.ingrediente.spriteIng;
             ingTexts[i].text = pareja.ingrediente.nombreIng;
+        }
+    }
+
+    private void ResaltarHalo()
+    {
+        for (int i = 0; i < logicaPocion.RecetaActual.ingredienteRecetas.Length; i++)
+        {
+            IngredienteReceta pareja = logicaPocion.RecetaActual.ingredienteRecetas[i];
+
+            ingHalos[i].SetActive(lectorDatos.Frasco == pareja.ingrediente.numIng);
         }
     }
 }
