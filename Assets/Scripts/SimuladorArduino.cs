@@ -71,4 +71,10 @@ public class SimuladorArduino : MonoBehaviour
             }
         }
     }
+
+    private void OnDestroy()
+    {
+        moverFrasco.Disable();
+        moverFrasco.Dispose();
+    }
 }

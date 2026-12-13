@@ -10,7 +10,8 @@ public class VisualPocion : MonoBehaviour
     [SerializeField] Transform pivoteBarraPorcentajes;
 
     [SerializeField] SpriteRenderer liquidoFrasco;
-    [SerializeField] Color[] coloresIng = new Color[9];
+    [SerializeField] Ingrediente[] ingredientes = new Ingrediente[9];
+    [SerializeField] float transparenciaLiquido = 0.8f;
     [SerializeField] GameObject objetoExplosion;
     [SerializeField] Transform prefabBloqueBarra;
     [SerializeField] Transform textosBarra;
@@ -58,7 +59,9 @@ public class VisualPocion : MonoBehaviour
         else
         {
             liquidoFrasco.enabled = true;
-            liquidoFrasco.color = coloresIng[lectorDatos.Frasco];
+            Color colorLiquido = ingredientes[lectorDatos.Frasco].colorIng;
+            colorLiquido.a = transparenciaLiquido;
+            liquidoFrasco.color = colorLiquido;
         }
     }
 
