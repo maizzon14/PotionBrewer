@@ -15,4 +15,4 @@ MonoBehaviour:
   nombreIng: "N\xE9ctar"
   colorIng: {r: 0.49019608, g: 1, b: 0, a: 1}
   numIng: 5
-  spriteIng: {fileID: 1366525270363938774, guid: 8bd5675f8e2ff0f42a05433429d08f26, type: 3}
+  spriteIng: {fileID: 21300000, guid: 18b7544c8ee59424398625849a9c34a3, type: 3}

@@ -15,4 +15,4 @@ MonoBehaviour:
   nombreIng: Aloc
   colorIng: {r: 0.28235295, g: 0.16862746, b: 0, a: 1}
   numIng: 6
-  spriteIng: {fileID: 2138416828236337748, guid: caea494c824fd9544b6c5db8ddd4ae89, type: 3}
+  spriteIng: {fileID: 21300000, guid: 530ecf4de2684154bbad6f579098589c, type: 3}

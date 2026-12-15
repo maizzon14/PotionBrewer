@@ -15,4 +15,4 @@ MonoBehaviour:
   nombreIng: Solcito
   colorIng: {r: 1, g: 0.8509804, b: 0, a: 1}
   numIng: 2
-  spriteIng: {fileID: 8490213226979757427, guid: 6ab55b47a47a5a14fac784221576a4f5, type: 3}
+  spriteIng: {fileID: 21300000, guid: cd1a60a72dd8fba49bad4edc3adbf2e0, type: 3}

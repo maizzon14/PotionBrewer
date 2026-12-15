@@ -15,4 +15,4 @@ MonoBehaviour:
   nombreIng: Epicidad
   colorIng: {r: 0, g: 0.007843138, b: 1, a: 1}
   numIng: 4
-  spriteIng: {fileID: -3723063587360585087, guid: 0b1a6b496d2bf2f439d957e5a9e0e677, type: 3}
+  spriteIng: {fileID: 21300000, guid: 777875ff68adb5048896c92bbbebc622, type: 3}
