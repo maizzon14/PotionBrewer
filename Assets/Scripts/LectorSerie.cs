@@ -13,6 +13,8 @@ public class LectorSerie : MonoBehaviour
     [SerializeField] SimuladorArduino simuladorArduino;
     SerialPort puerto;
 
+    string textoRecibido = "";
+
 
     private void Start()
     {
@@ -25,6 +27,7 @@ public class LectorSerie : MonoBehaviour
             puerto = new SerialPort(nombrePuerto, velocidad);
             puerto.ReadTimeout = 10;
             puerto.DtrEnable = true;
+            puerto.RtsEnable = true;
             puerto.Open();
         }
         catch (System.Exception e)
@@ -39,15 +42,17 @@ public class LectorSerie : MonoBehaviour
     {
         if (puerto == null || !puerto.IsOpen) return;
 
-        try
+
+        if (puerto.BytesToRead > 0)
         {
-            while(true)
+            textoRecibido += puerto.ReadExisting();
+            string[] lineas = textoRecibido.Split('\n');
+            for (int i = 0; i < lineas.Length - 1; i++)
             {
-                string linea = puerto.ReadLine();
-                lectorDatos.ProcesarLinea(linea);
+                lectorDatos.ProcesarLinea(lineas[i]);
             }
+            textoRecibido = lineas[lineas.Length - 1];
         }
-        catch (System.TimeoutException) { }
 
         contador += Time.deltaTime;
         if(contador > intervaloEnvio)
