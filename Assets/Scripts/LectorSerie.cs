@@ -23,7 +23,8 @@ public class LectorSerie : MonoBehaviour
         try
         {
             puerto = new SerialPort(nombrePuerto, velocidad);
-            puerto.ReadTimeout = 50;
+            puerto.ReadTimeout = 10;
+            puerto.DtrEnable = true;
             puerto.Open();
         }
         catch (System.Exception e)
@@ -40,7 +41,7 @@ public class LectorSerie : MonoBehaviour
 
         try
         {
-            while (puerto.BytesToRead > 0)
+            while(true)
             {
                 string linea = puerto.ReadLine();
                 lectorDatos.ProcesarLinea(linea);

@@ -2132,6 +2132,10 @@ MonoBehaviour:
   visualPocion: {fileID: 259660156}
   pociones:
   - {fileID: 11400000, guid: ad1dc33119749ac4a8e7a17d4780da3c, type: 2}
+  - {fileID: 11400000, guid: 644622353d69b5b4b8256b99ffc24009, type: 2}
+  - {fileID: 11400000, guid: f03a1ec8e4f950d4ea7e48a5958f4e5f, type: 2}
+  - {fileID: 11400000, guid: 4fadff050f5961449bc27036c91c919d, type: 2}
+  - {fileID: 11400000, guid: 7ba35bde56417d149b9ecb14b264fdf7, type: 2}
   pausaEntrePociones: 3
 --- !u!4 &1053620799
 Transform:
@@ -2840,8 +2844,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c854be0ac3d6b584090668c8f4361c49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LectorSerie
-  usarArduino: 0
-  nombrePuerto: COM3
+  usarArduino: 1
+  nombrePuerto: COM6
   velocidad: 115200
   intervaloEnvio: 0.1
   contador: 0
